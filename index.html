@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theodore Lodge</title>
+<meta name="description" content="Theodore Lodge: Electrical and Computer Engineering student at Manhattan University working on power systems and power generation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#faf7f0; --ink:#141414; --soft:#5c5a55; --rule:#e2ddd1;
+    --green:#009b3a; --gold:#fed100; --black:#000;
+    --serif:'Fraunces',Georgia,serif; --sans:'Source Sans 3',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65}
+  .flag{height:6px;background:linear-gradient(90deg,var(--green) 0 33.33%,var(--gold) 33.33% 66.66%,var(--black) 66.66%)}
+  main{max-width:720px;margin:0 auto;padding:72px 20px 40px}
+  a{color:var(--ink);text-decoration:none;background-image:linear-gradient(var(--gold),var(--gold));background-size:100% 3px;background-position:0 92%;background-repeat:no-repeat;transition:background-size .2s}
+  a:hover{background-size:100% 40%}
+
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,7vw,56px);line-height:1.05;letter-spacing:-.5px}
+  .intro{margin-top:22px;font-size:20px;color:#2b2a27}
+  .intro p+p{margin-top:12px}
+  .contact{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px}
+
+  section{margin-top:64px}
+  h2{font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);
+     padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:9px;height:9px;background:var(--gold);transform:rotate(45deg);flex:none}
+
+  .item{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--rule)}
+  .item:last-child{border-bottom:none}
+  .when{font-size:15px;color:var(--soft);padding-top:3px}
+  h3{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.3}
+  .where{color:var(--soft);font-size:16px;margin:2px 0 8px}
+  .item p{margin-top:6px}
+  .item ul{margin:8px 0 0 18px}
+  .item li{margin:4px 0}
+  .item li::marker{color:var(--green)}
+
+  figure{margin:16px 0 4px}
+  figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+
+  blockquote{margin-top:14px;padding-left:16px;border-left:3px solid var(--gold);color:#2b2a27;font-family:var(--serif);font-size:18px}
+  blockquote cite{display:block;margin-top:6px;font-family:var(--sans);font-style:normal;font-size:15px;color:var(--soft)}
+
+  .plain{list-style:none;padding:14px 0}
+  .plain li{padding:6px 0}
+  .plain b{font-weight:600}
+
+  footer{max-width:720px;margin:56px auto 0;padding:24px 20px 48px;border-top:1px solid var(--rule);font-size:15px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  footer em{font-family:var(--serif);color:var(--green)}
+
+  @media (max-width:640px){
+    body{font-size:17px}
+    main{padding:48px 16px 32px}
+    footer{padding:24px 16px 40px}
+    .item{grid-template-columns:1fr;gap:4px}
+    .intro{font-size:18px}
+  }
+</style>
+</head>
+<body>
+<div class="flag" aria-hidden="true"></div>
+
+<main>
+  <h1>Theodore Lodge</h1>
+  <div class="intro">
+    <p>I'm an electrical and computer engineering junior at Manhattan University in New York. I'm working toward a career in power generation, and I like problems where hardware, data, and the power grid meet.</p>
+    <p>Outside of class I'm co-founder of a startup, VP of our IEEE Power &amp; Energy Society chapter, an RA, and a Division I jumper on the track team.</p>
+  </div>
+  <div class="contact">
+    <a href="mailto:theo24lodge@gmail.com">Email</a>
+    <a href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <a href="www.linkedin.com/in/theodore-lodge-450b78315" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+
+  <section>
+    <h2>Research</h2>
+    <div class="item">
+      <div class="when">Summer 2025</div>
+      <div>
+        <h3>Finding faults on power lines with machine learning</h3>
+        <div class="where">Jasper Summer Research Scholars · Advisor: Prof. Mahmoud Amin</div>
+        <p>When a fault hits a distribution line, utilities need to know what happened and where, fast. I modeled a real 12.47 kV test feeder (EPRI Circuit 7, 867 customers) in OpenDSS with natural gas generators on it, then simulated 2,000 faults in Python across fault types, fault resistances, generation levels, and missing sensors.</p>
+        <p>Using symmetrical components and realistic sensor error (IEEE C57.13, ANSI C12.20), I trained Random Forest and SVM models to classify faults and estimate their location. I'm co-authoring an IEEE-format paper on the results.</p>
+        <figure>
+          <svg viewBox="0 0 680 120" width="100%" role="img" aria-label="Simple line drawing of a feeder with a substation, two generators, sensors, and a fault">
+            <g stroke="#141414" stroke-width="1.5" fill="none">
+              <rect x="4" y="44" width="62" height="32"/>
+              <line x1="66" y1="60" x2="676" y2="60"/>
+              <line x1="250" y1="60" x2="250" y2="28"/><circle cx="250" cy="18" r="10"/>
+              <line x1="520" y1="60" x2="520" y2="28"/><circle cx="520" cy="18" r="10"/>
+              <path d="M244 18 q3 -5 6 0 t6 0"/><path d="M514 18 q3 -5 6 0 t6 0"/>
+              <line x1="170" y1="60" x2="170" y2="90"/><line x1="400" y1="60" x2="400" y2="90"/><line x1="610" y1="60" x2="610" y2="90"/>
+            </g>
+            <g fill="#009b3a"><circle cx="120" cy="60" r="4.5"/><circle cx="340" cy="60" r="4.5"/><circle cx="580" cy="60" r="4.5"/></g>
+            <path d="M455 40 l-8 12 h9 l-8 14" fill="none" stroke="#e0a800" stroke-width="2.5"/>
+            <g font-family="Source Sans 3, sans-serif" font-size="12" fill="#5c5a55">
+              <text x="35" y="64" text-anchor="middle">sub</text>
+              <text x="266" y="22">gen</text><text x="536" y="22">gen</text>
+              <text x="120" y="82" text-anchor="middle" fill="#009b3a">sensor</text>
+              <text x="455" y="34" text-anchor="middle" fill="#a07a00">fault?</text>
+            </g>
+          </svg>
+          <figcaption>The idea, simplified (not the actual feeder): use a few sensors to figure out what kind of fault happened and where.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Building</h2>
+    <div class="item">
+      <div class="when">2026 – now</div>
+      <div>
+        <h3><a href="https://zoner.pro" target="_blank" rel="noopener">Zoner</a></h3>
+        <div class="where">Co-Founder &amp; CTO · AI location intelligence startup</div>
+        <p>I run the technical side with our CEO and COO. I built Python pipelines that pull about 15 public data sources (parcels, flood zones, wetlands, and more) into PostgreSQL and PostGIS, automated them to run every night, and built three AI agent systems that a person approves before anything is used. We raised about $11K in pre-seed funding. See it at <a href="https://zoner.pro" target="_blank" rel="noopener">zoner.pro</a>.</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">Spring 2026</div>
+      <div>
+        <h3>Manchester encoder and decoder</h3>
+        <div class="where">VHDL · Arty S7 FPGA</div>
+        <p>A MIL-STD-1553 style encoder and decoder running across two boards. When the link between them failed, I ruled out my logic in simulation, then used an oscilloscope to find the real problem: the two boards didn't share a ground reference.</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">Spring 2026</div>
+      <div>
+        <h3>Autonomous RC car</h3>
+        <div class="where">Raspberry Pi · Python · team project</div>
+        <p>A four-wheel-drive robot car with an H-bridge motor driver, battery supply, and ultrasonic sensors. We hand-soldered the wiring, wrote PWM motor control in Python, and kept testing and fixing it until it ran reliably.</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">Fall 2026</div>
+      <div>
+        <h3>Circuits and digital design labs</h3>
+        <div class="where">Electronics · Verilog · Intel DE2-115</div>
+        <p>Built and measured BJT amplifiers on the bench and compared them to hand calculations. Built comparators and a decoder from gate-level logic and tested every case on hardware.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Community</h2>
+    <div class="item">
+      <div class="when">Summer 2025</div>
+      <div>
+        <h3>Robotics Camp Intern, Renaissance Youth Center</h3>
+        <div class="where">Bronx, NY · STEM internship funded by the Bronx Economic Development Corporation</div>
+        <p>I was one of two college interns picked for a STEM internship that the Bronx Economic Development Corporation (BXEDC) funded at Renaissance Youth Center. I built and programmed MechDog robots, made hands-on projects, and taught K–12 campers how to build, code, and troubleshoot their own.</p>
+        <blockquote>
+          “During his internship, he’s excited to teach the kids in the program how to build their own cars and engage directly with mini machinery.”
+          <cite>Bronx Times, July 2025 · <a href="https://www.bxtimes.com/renaissance-youth-bxedc-stem-internship-program/" target="_blank" rel="noopener">read the article</a></cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Also</h2>
+    <ul class="plain">
+      <li><b>Vice President, IEEE Power &amp; Energy Society.</b> Hosted our Revit workshop and plan speaker events. I go to industry events like ASHRAE NYC and 7x24 Exchange.</li>
+      <li><b>Resident Assistant.</b> Part of the team running a hall of about 1,000 residents, on duty 20–30 hours a week.</li>
+      <li><b>NCAA Division I Track &amp; Field.</b> Triple jump and long jump. MAAC Rookie of the Meet and MAAC medalist.</li>
+      <li><b>Recognition.</b> CSTEP Student of the Month (Oct 2026), Dean's List (Spring 2026), NFPA 70 practical certification.</li>
+      <li><b>Tools.</b> OpenDSS, Python, MATLAB, LTspice, SQL/PostGIS, VHDL, Verilog, AutoCAD, Revit, oscilloscope and soldering iron.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <span>Theodore Lodge · New York</span>
+  <span><em>Out of many, one people.</em></span>
+</footer>
+
+</body>
+</html>
