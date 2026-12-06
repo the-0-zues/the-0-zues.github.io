@@ -10,14 +10,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#faf7f0; --ink:#141414; --soft:#5c5a55; --rule:#e2ddd1;
-    --green:#009b3a; --gold:#fed100; --black:#000;
+    --paper:#faf7f0; --ink:#141414; --soft:#5c5a55; --rule:#e2ddd1; --card:#fffdf8;
+    --green:#009b3a; --gold:#fed100; --goldtext:#9a7400; --black:#000;
     --serif:'Fraunces',Georgia,serif; --sans:'Source Sans 3',system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65}
   .flag{height:6px;background:linear-gradient(90deg,var(--green) 0 33.33%,var(--gold) 33.33% 66.66%,var(--black) 66.66%)}
-  main{max-width:720px;margin:0 auto;padding:72px 20px 40px}
+  main{max-width:760px;margin:0 auto;padding:72px 20px 40px}
   a{color:var(--ink);text-decoration:none;background-image:linear-gradient(var(--gold),var(--gold));background-size:100% 3px;background-position:0 92%;background-repeat:no-repeat;transition:background-size .2s}
   a:hover{background-size:100% 40%}
 
@@ -26,32 +27,40 @@
   .intro p+p{margin-top:12px}
   .contact{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px}
 
-  section{margin-top:64px}
+  /* jump links */
+  .jump{margin-top:34px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:6px 8px;font-size:15px;align-items:center}
+  .jump span{color:var(--soft);margin-right:6px}
+  .jump a{background:none;border:1px solid var(--rule);border-radius:999px;padding:3px 12px;color:var(--ink)}
+  .jump a:hover{border-color:var(--green);color:var(--green)}
+
+  section{margin-top:64px;scroll-margin-top:20px}
   h2{font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);
      padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:8px;display:flex;align-items:center;gap:10px}
   h2::before{content:"";width:9px;height:9px;background:var(--gold);transform:rotate(45deg);flex:none}
 
-  .item{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--rule)}
+  .item{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--rule);scroll-margin-top:20px}
   .item:last-child{border-bottom:none}
+  .item>div{min-width:0}
   .when{font-size:15px;color:var(--soft);padding-top:3px}
-  h3{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.3}
+  h3{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.3}
+  h3 .hash{background:none;color:var(--rule);font-family:var(--sans);font-weight:400;margin-left:8px;opacity:0;transition:opacity .15s}
+  h3:hover .hash{opacity:1;color:var(--green)}
   .where{color:var(--soft);font-size:16px;margin:2px 0 8px}
-  .item p{margin-top:6px}
-  .item ul{margin:8px 0 0 18px}
-  .item li{margin:4px 0}
-  .item li::marker{color:var(--green)}
+  .item p{margin-top:8px}
 
-  figure{margin:16px 0 4px}
-  figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+  figure{margin:20px 0 6px;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:16px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-size:14px;color:var(--soft);margin-top:10px;line-height:1.5}
+  figcaption b{color:var(--green);font-weight:600}
 
-  blockquote{margin-top:14px;padding-left:16px;border-left:3px solid var(--gold);color:#2b2a27;font-family:var(--serif);font-size:18px}
+  blockquote{margin-top:16px;padding-left:16px;border-left:3px solid var(--gold);color:#2b2a27;font-family:var(--serif);font-size:18px}
   blockquote cite{display:block;margin-top:6px;font-family:var(--sans);font-style:normal;font-size:15px;color:var(--soft)}
 
   .plain{list-style:none;padding:14px 0}
   .plain li{padding:6px 0}
   .plain b{font-weight:600}
 
-  footer{max-width:720px;margin:56px auto 0;padding:24px 20px 48px;border-top:1px solid var(--rule);font-size:15px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  footer{max-width:760px;margin:56px auto 0;padding:24px 20px 48px;border-top:1px solid var(--rule);font-size:15px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   footer em{font-family:var(--serif);color:var(--green)}
 
   @media (max-width:640px){
@@ -60,6 +69,7 @@
     footer{padding:24px 16px 40px}
     .item{grid-template-columns:1fr;gap:4px}
     .intro{font-size:18px}
+    figure{padding:12px}
   }
 </style>
 </head>
@@ -75,85 +85,129 @@
   <div class="contact">
     <a href="mailto:theo24lodge@gmail.com">Email</a>
     <a href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
-    <a href="www.linkedin.com/in/theodore-lodge-450b78315" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/theodore-lodge-450b78315" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 
+  <nav class="jump" aria-label="Jump to">
+    <span>Jump to</span>
+    <a href="#fault-location">Fault research</a>
+    <a href="#zoner">Zoner</a>
+    <a href="#encoder">Encoder</a>
+    <a href="#rc-car">RC car</a>
+    <a href="#labs">Lab work</a>
+    <a href="#ryc">RYC</a>
+    <a href="#more">More</a>
+  </nav>
+
+  <!-- RESEARCH -->
   <section>
     <h2>Research</h2>
-    <div class="item">
+    <div class="item" id="fault-location">
       <div class="when">Summer 2025</div>
       <div>
-        <h3>Finding faults on power lines with machine learning</h3>
+        <h3>Finding faults on power lines with machine learning<a class="hash" href="#fault-location" aria-label="Link to this section">#</a></h3>
         <div class="where">Jasper Summer Research Scholars · Advisor: Prof. Mahmoud Amin</div>
         <p>When a fault hits a distribution line, utilities need to know what happened and where, fast. I modeled a real 12.47 kV test feeder (EPRI Circuit 7, 867 customers) in OpenDSS with natural gas generators on it, then simulated 2,000 faults in Python across fault types, fault resistances, generation levels, and missing sensors.</p>
-        <p>Using symmetrical components and realistic sensor error (IEEE C57.13, ANSI C12.20), I trained Random Forest and SVM models to classify faults and estimate their location. I'm co-authoring an IEEE-format paper on the results.</p>
+
         <figure>
-          <svg viewBox="0 0 680 120" width="100%" role="img" aria-label="Simple line drawing of a feeder with a substation, two generators, sensors, and a fault">
-            <g stroke="#141414" stroke-width="1.5" fill="none">
-              <rect x="4" y="44" width="62" height="32"/>
-              <line x1="66" y1="60" x2="676" y2="60"/>
-              <line x1="250" y1="60" x2="250" y2="28"/><circle cx="250" cy="18" r="10"/>
-              <line x1="520" y1="60" x2="520" y2="28"/><circle cx="520" cy="18" r="10"/>
-              <path d="M244 18 q3 -5 6 0 t6 0"/><path d="M514 18 q3 -5 6 0 t6 0"/>
-              <line x1="170" y1="60" x2="170" y2="90"/><line x1="400" y1="60" x2="400" y2="90"/><line x1="610" y1="60" x2="610" y2="90"/>
+          <svg viewBox="0 0 640 170" role="img" aria-label="Simplified feeder with a substation, two generators, three sensors, loads, and a fault">
+            <g stroke="#141414" stroke-width="2" fill="none">
+              <rect x="6" y="66" width="76" height="40" rx="3"/>
+              <line x1="82" y1="86" x2="634" y2="86"/>
+              <line x1="250" y1="86" x2="250" y2="48"/><circle cx="250" cy="34" r="14"/>
+              <line x1="500" y1="86" x2="500" y2="48"/><circle cx="500" cy="34" r="14"/>
+              <path d="M241 34 q4.5 -8 9 0 t9 0"/><path d="M491 34 q4.5 -8 9 0 t9 0"/>
+              <line x1="185" y1="86" x2="185" y2="124"/><polygon points="175,124 195,124 185,138" fill="#141414"/>
+              <line x1="400" y1="86" x2="400" y2="124"/><polygon points="390,124 410,124 400,138" fill="#141414"/>
+              <line x1="590" y1="86" x2="590" y2="124"/><polygon points="580,124 600,124 590,138" fill="#141414"/>
             </g>
-            <g fill="#009b3a"><circle cx="120" cy="60" r="4.5"/><circle cx="340" cy="60" r="4.5"/><circle cx="580" cy="60" r="4.5"/></g>
-            <path d="M455 40 l-8 12 h9 l-8 14" fill="none" stroke="#e0a800" stroke-width="2.5"/>
-            <g font-family="Source Sans 3, sans-serif" font-size="12" fill="#5c5a55">
-              <text x="35" y="64" text-anchor="middle">sub</text>
-              <text x="266" y="22">gen</text><text x="536" y="22">gen</text>
-              <text x="120" y="82" text-anchor="middle" fill="#009b3a">sensor</text>
-              <text x="455" y="34" text-anchor="middle" fill="#a07a00">fault?</text>
+            <g fill="#009b3a"><circle cx="130" cy="86" r="6"/><circle cx="320" cy="86" r="6"/><circle cx="550" cy="86" r="6"/></g>
+            <path d="M440 56 l-10 15 h12 l-10 17" fill="none" stroke="#d9a400" stroke-width="3.5" stroke-linejoin="round"/>
+            <g font-family="Source Sans 3, sans-serif" font-size="16" fill="#5c5a55">
+              <text x="44" y="91" text-anchor="middle" fill="#141414">sub</text>
+              <text x="272" y="40">generator</text><text x="522" y="40">generator</text>
+              <text x="130" y="64" text-anchor="middle" fill="#009b3a">sensor</text>
+              <text x="320" y="64" text-anchor="middle" fill="#009b3a">sensor</text>
+              <text x="185" y="160" text-anchor="middle">load</text><text x="400" y="160" text-anchor="middle">load</text><text x="590" y="160" text-anchor="middle">load</text>
+              <text x="440" y="46" text-anchor="middle" fill="#9a7400">fault?</text>
             </g>
           </svg>
-          <figcaption>The idea, simplified (not the actual feeder): use a few sensors to figure out what kind of fault happened and where.</figcaption>
+          <figcaption><b>Fig. 1</b> · The problem, simplified (not the actual EPRI feeder). A fault happens somewhere on the line, and only a few sensors see it. Can we tell what kind of fault it was and where?</figcaption>
         </figure>
+
+        <p>Using symmetrical components and realistic sensor error (IEEE C57.13, ANSI C12.20), I trained Random Forest and SVM models to classify faults and estimate their location. I'm co-authoring an IEEE-format paper on the results.</p>
       </div>
     </div>
   </section>
 
+  <!-- BUILDING -->
   <section>
     <h2>Building</h2>
-    <div class="item">
+
+    <div class="item" id="zoner">
       <div class="when">2026 – now</div>
       <div>
-        <h3><a href="https://zoner.pro" target="_blank" rel="noopener">Zoner</a></h3>
+        <h3><a href="https://zoner.pro" target="_blank" rel="noopener">Zoner</a><a class="hash" href="#zoner" aria-label="Link to this section">#</a></h3>
         <div class="where">Co-Founder &amp; CTO · AI location intelligence startup</div>
-        <p>I run the technical side with our CEO and COO. I built Python pipelines that pull about 15 public data sources (parcels, flood zones, wetlands, and more) into PostgreSQL and PostGIS, automated them to run every night, and built three AI agent systems that a person approves before anything is used. We raised about $11K in pre-seed funding. See it at <a href="https://zoner.pro" target="_blank" rel="noopener">zoner.pro</a>.</p>
+        <p>I run the technical side with our CEO and COO. I built Python pipelines that pull about 15 public data sources into PostgreSQL and PostGIS, automated them to run every night, and built three AI agent systems that a person approves before anything is used. We raised about $11K in pre-seed funding. See it at <a href="https://zoner.pro" target="_blank" rel="noopener">zoner.pro</a>.</p>
       </div>
     </div>
-    <div class="item">
+
+    <div class="item" id="encoder">
       <div class="when">Spring 2026</div>
       <div>
-        <h3>Manchester encoder and decoder</h3>
+        <h3>Manchester encoder and decoder<a class="hash" href="#encoder" aria-label="Link to this section">#</a></h3>
         <div class="where">VHDL · Arty S7 FPGA</div>
-        <p>A MIL-STD-1553 style encoder and decoder running across two boards. When the link between them failed, I ruled out my logic in simulation, then used an oscilloscope to find the real problem: the two boards didn't share a ground reference.</p>
+        <p>A MIL-STD-1553 style encoder and decoder, with dual clock domains and a 6-state state machine, running across two boards.</p>
+        <figure>
+          <svg viewBox="0 0 620 190" role="img" aria-label="Manchester encoding of the bits 1 0 1 1 0">
+            <g stroke="#e2ddd1" stroke-width="1.5" stroke-dasharray="4 4">
+              <line x1="110" y1="22" x2="110" y2="180"/><line x1="210" y1="22" x2="210" y2="180"/><line x1="310" y1="22" x2="310" y2="180"/>
+              <line x1="410" y1="22" x2="410" y2="180"/><line x1="510" y1="22" x2="510" y2="180"/><line x1="610" y1="22" x2="610" y2="180"/>
+            </g>
+            <g font-family="Source Sans 3, sans-serif" font-size="18" fill="#141414" text-anchor="middle" font-weight="600">
+              <text x="160" y="18">1</text><text x="260" y="18">0</text><text x="360" y="18">1</text><text x="460" y="18">1</text><text x="560" y="18">0</text>
+            </g>
+            <g font-family="Source Sans 3, sans-serif" font-size="15" fill="#5c5a55">
+              <text x="0" y="62">data</text>
+              <text x="0" y="142">encoded</text>
+            </g>
+            <path d="M110 40 H210 V80 H310 V40 H510 V80 H610" fill="none" stroke="#5c5a55" stroke-width="2.5"/>
+            <path d="M110 120 H160 V160 H260 V120 H360 V160 H410 V120 H460 V160 H560 V120 H610" fill="none" stroke="#141414" stroke-width="3"/>
+            <g fill="#009b3a"><circle cx="160" cy="140" r="5"/><circle cx="260" cy="140" r="5"/><circle cx="360" cy="140" r="5"/><circle cx="460" cy="140" r="5"/><circle cx="560" cy="140" r="5"/></g>
+          </svg>
+          <figcaption><b>Fig. 2</b> · Manchester encoding as used in MIL-STD-1553. Every bit flips in the middle (green dots): a 1 goes high to low, and a 0 goes low to high. That guaranteed transition lets the receiver recover the clock from the data itself.</figcaption>
+        </figure>
+        <p>When the link between the boards failed, I ruled out my logic in simulation first, then used an oscilloscope to find the real problem: the two boards didn’t share a ground reference, so they disagreed about what “0 V” meant.</p>
       </div>
     </div>
-    <div class="item">
+
+    <div class="item" id="rc-car">
       <div class="when">Spring 2026</div>
       <div>
-        <h3>Autonomous RC car</h3>
+        <h3>Autonomous RC car<a class="hash" href="#rc-car" aria-label="Link to this section">#</a></h3>
         <div class="where">Raspberry Pi · Python · team project</div>
-        <p>A four-wheel-drive robot car with an H-bridge motor driver, battery supply, and ultrasonic sensors. We hand-soldered the wiring, wrote PWM motor control in Python, and kept testing and fixing it until it ran reliably.</p>
+        <p>A four-wheel-drive robot car with an L298N H-bridge motor driver, battery supply, and ultrasonic sensors. We hand-soldered the wiring, wrote PWM motor control in Python, and kept testing and fixing it until it ran reliably.</p>
       </div>
     </div>
-    <div class="item">
+
+    <div class="item" id="labs">
       <div class="when">Fall 2026</div>
       <div>
-        <h3>Circuits and digital design labs</h3>
+        <h3>Circuits and digital design labs<a class="hash" href="#labs" aria-label="Link to this section">#</a></h3>
         <div class="where">Electronics · Verilog · Intel DE2-115</div>
-        <p>Built and measured BJT amplifiers on the bench and compared them to hand calculations. Built comparators and a decoder from gate-level logic and tested every case on hardware.</p>
+        <p>Built and measured BJT amplifiers on the bench with an oscilloscope and DMM, and compared the results to hand calculations. Built comparators and a decoder from gate-level logic and tested every case on hardware.</p>
       </div>
     </div>
   </section>
 
+  <!-- COMMUNITY -->
   <section>
     <h2>Community</h2>
-    <div class="item">
+    <div class="item" id="ryc">
       <div class="when">Summer 2025</div>
       <div>
-        <h3>Robotics Camp Intern, Renaissance Youth Center</h3>
+        <h3>Robotics Camp Intern, Renaissance Youth Center<a class="hash" href="#ryc" aria-label="Link to this section">#</a></h3>
         <div class="where">Bronx, NY · STEM internship funded by the Bronx Economic Development Corporation</div>
         <p>I was one of two college interns picked for a STEM internship that the Bronx Economic Development Corporation (BXEDC) funded at Renaissance Youth Center. I built and programmed MechDog robots, made hands-on projects, and taught K–12 campers how to build, code, and troubleshoot their own.</p>
         <blockquote>
@@ -164,7 +218,8 @@
     </div>
   </section>
 
-  <section>
+  <!-- MORE -->
+  <section id="more">
     <h2>Also</h2>
     <ul class="plain">
       <li><b>Vice President, IEEE Power &amp; Energy Society.</b> Hosted our Revit workshop and plan speaker events. I go to industry events like ASHRAE NYC and 7x24 Exchange.</li>
